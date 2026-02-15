@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Contact</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #ffb7a5, #ffd3b6);
+        }
+
+        .container {
+            width: 500px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #ff7f50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ff6333;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #444;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Contact</h2>
+
+    <form action="/update/{{ index }}" method="POST">
+        <input type="text" name="name" value="{{ contact.name }}" required>
+        <input type="text" name="phone" value="{{ contact.phone }}" required>
+        <input type="email" name="email" value="{{ contact.email }}" required>
+        <button type="submit">Update Contact</button>
+    </form>
+
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>

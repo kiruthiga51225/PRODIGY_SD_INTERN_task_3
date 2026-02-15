@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffb7a5, #ffd3b6);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 650px;
+            margin: 60px auto;
+            background: #E2A9DB;
+            padding: 30px;
+            border-radius: 20px #FF1D68;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #444;
+        }
+
+        /* FORM STYLING */
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #FF1D68;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #ff7f50;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .add-btn {
+            background: #ff7f50;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #ff6333;
+        }
+
+        /* CONTACT CARD */
+        .contact-card {
+            background: #fff4f0;
+            padding: 15px;
+            border-radius: 12px #FF1D68;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .contact-info {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .delete-btn:hover {
+            background: #e60000;
+        }
+        .edit-btn {
+    display: inline-block;
+    margin-top: 8px;
+    margin-right: 8px;
+    padding: 6px 12px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.edit-btn:hover {
+    background: #3e8e41;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📱 Contact Manager</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    {% for contact in contacts %}
+    <div class="contact-card">
+        <div class="contact-name">{{ contact.name }}</div>
+        <div class="contact-info">📞 {{ contact.phone }}</div>
+        <div class="contact-info">📧 {{ contact.email }}</div>
+
+        <a href="/delete/{{ loop.index0 }}" class="delete-btn">Delete</a>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
